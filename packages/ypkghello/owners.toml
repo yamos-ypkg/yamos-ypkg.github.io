@@ -1,0 +1,3 @@
+# Authorized publishers for ypkghello
+github_users = ["needyamin"]
+repository = "https://github.com/yamos-ypkg/yamos-ypkg.github.io"

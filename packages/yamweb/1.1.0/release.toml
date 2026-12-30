@@ -1,9 +1,0 @@
-# Release metadata for yamweb v1.1.0
-name = "yamweb"
-version = "1.1.0"
-payload_url = "https://raw.githubusercontent.com/needyamin/YamOS/main/packages/yamweb.ypkg"
-payload_sha256 = "1ee0b96f749bbabe8544a8d1a97eec73ad69095e9d8ed5d4f167c4bf4a39b079"
-source_repo = "https://github.com/needyamin/YamOS"
-source_tag = "v1.1.0"
-published_by = "yamos-dev"
-published_at = "2026-12-19"

@@ -1,0 +1,28 @@
+name: Verify Signed Registry
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Ed25519 Signatures & Package Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout registry
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify Ed25519 thin-index signatures
+        run: node tools/sign_registry.mjs --verify
+
+      - name: Run strict signed registry validator
+        run: node tools/validate_submission.mjs --strict-signed

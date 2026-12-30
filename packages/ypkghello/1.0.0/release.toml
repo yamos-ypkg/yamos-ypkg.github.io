@@ -1,0 +1,9 @@
+# Release metadata for ypkghello v1.0.0
+name = "ypkghello"
+version = "1.0.0"
+payload_url = "https://yamos-ypkg.github.io/packages/payload/ypkghello"
+payload_sha256 = "b6582e5220cb27cf97221ca1442cdf416844289811e7c0b9258e9742d132edb0"
+source_repo = "https://github.com/yamos-ypkg/yamos-ypkg.github.io"
+source_tag = "v1.0.0"
+published_by = "yamos-dev"
+published_at = "2026-12-30"

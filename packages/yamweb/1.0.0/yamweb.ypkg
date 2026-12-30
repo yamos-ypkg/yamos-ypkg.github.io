@@ -1,8 +1,0 @@
-YAMOSYPKG3
-name=yamweb
-version=1.0.0
-payload_url=https://raw.githubusercontent.com/needyamin/YamOS/main/packages/yamweb.ypkg
-payload_sha256=pending-release-build
-payload_sig=pending-ecdsa-p256-signature
-payload_ed25519=pending-ed25519-signature
-signer=yamos-dev

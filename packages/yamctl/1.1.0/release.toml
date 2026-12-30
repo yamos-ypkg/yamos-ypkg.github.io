@@ -1,9 +1,0 @@
-# Release metadata for yamctl v1.1.0
-name = "yamctl"
-version = "1.1.0"
-payload_url = "https://raw.githubusercontent.com/needyamin/YamOS/main/packages/yamctl.ypkg"
-payload_sha256 = "b178dc584f65ddbf32eb2bb43eb12779b8a7cdcf5fc3faaef4c4f3b31b0415db"
-source_repo = "https://github.com/needyamin/YamOS"
-source_tag = "v1.1.0"
-published_by = "yamos-dev"
-published_at = "2026-12-16"

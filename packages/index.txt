@@ -1,1 +1,2 @@
-yamtool|1|https://yamos-ypkg.github.io/packages/yamtool.ypkg|/usr/local/bin/yamtool
+yamtool|1.0.0|https://yamos-ypkg.github.io/packages/yamtool.ypkg|/usr/local/bin/yamtool
+ypkghello|1.0.0|https://yamos-ypkg.github.io/packages/ypkghello.ypkg|/usr/local/bin/ypkghello

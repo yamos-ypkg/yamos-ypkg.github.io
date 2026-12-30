@@ -16,9 +16,9 @@
     <section class="pub-hero">
       <div class="pub-hero-txt">
         <h2>Publish a package</h2>
-        <p>Generate signed <code>ypkg.toml</code> and <code>YAMOSYPKG3</code> manifests for your YamOS binary or daemon.</p>
+        <p>Submit a compiled YamOS ELF64 binary via Pull Request — no private keys required. Maintainers merge and dual-sign with ECDSA P-256 + Ed25519.</p>
       </div>
-      <a class="btn" id="directDocsBtn" href="./docs.html#manifest">Manifest spec →</a>
+      <a class="btn" id="directDocsBtn" href="https://github.com/yamos-ypkg/yamos-ypkg.github.io/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing guide →</a>
     </section>
 
     <section class="card">
@@ -29,8 +29,8 @@
           </span>
           <span class="flow-txt">
             <span class="flow-kicker">Step 1</span>
-            <span class="flow-title">Build &amp; wrap binary</span>
-            <span class="flow-sub"><code>make-package.sh</code> → <code>.ypkg</code></span>
+            <span class="flow-title">Stage PR draft</span>
+            <span class="flow-sub"><code>publish_package.mjs --pr-draft</code></span>
           </span>
         </div>
         <div class="flow-sep">
@@ -42,8 +42,8 @@
           </span>
           <span class="flow-txt">
             <span class="flow-kicker">Step 2</span>
-            <span class="flow-title">Sign the index</span>
-            <span class="flow-sub"><button type="button" class="cmd-chip" id="signChip" data-cmd="node tools/sign_registry.mjs --sign --verify">sign_registry.mjs --sign</button></span>
+            <span class="flow-title">Open a PR</span>
+            <span class="flow-sub"><button type="button" class="cmd-chip" id="signChip" data-cmd="node tools/validate_submission.mjs --pr-base origin/main --pr-author your-user">validate_submission.mjs</button></span>
           </span>
         </div>
         <div class="flow-sep">
@@ -55,7 +55,7 @@
           </span>
           <span class="flow-txt">
             <span class="flow-kicker">Step 3</span>
-            <span class="flow-title">Serve over HTTPS</span>
+            <span class="flow-title">Maintainer signs &amp; ships</span>
             <span class="flow-sub"><code>ypkg update</code> picks it up</span>
           </span>
         </div>

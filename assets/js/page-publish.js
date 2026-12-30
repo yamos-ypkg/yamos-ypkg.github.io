@@ -107,13 +107,17 @@
       'repository = "https://github.com/' + d.repo + '"\n';
 
     var cmds =
-      '# 1. Package & sign payload with ECDSA P-256 (in YamOS repo)\n' +
-      'tools/ypkg/make-package.sh build/' + d.name + '.elf ' + d.name + ' ' + d.version + ' \\\n' +
-      '  ' + d.payloadUrl + ' packages/' + d.name + '/' + d.version + '\n\n' +
-      '# 2. Append to native pipe index (packages/index.txt)\n' +
-      '# ' + d.name + '|' + d.version + '|https://yamos-ypkg.github.io/packages/' + d.name + '/' + d.version + '/' + d.name + '.ypkg|' + d.installPath + '\n\n' +
-      '# 3. Re-sign thin-index Ed25519 signatures & verify\n' +
-      'node tools/sign_registry.mjs --sign --verify\n';
+      '# 1. Contributor: stage PR draft (no private keys needed)\n' +
+      'node tools/publish_package.mjs --pr-draft \\\n' +
+      '  --name ' + d.name + ' --version ' + d.version + ' --elf build/' + d.name + '.elf \\\n' +
+      '  --desc "' + d.desc.replace(/"/g, '\\"') + '" --owner ' + d.owner + ' \\\n' +
+      '  --repo ' + d.repo + ' --install-path ' + d.installPath + ' \\\n' +
+      '  --license ' + d.license + ' --categories ' + (d.categories.join(',') || 'cli') + '\n\n' +
+      '# 2. Validate locally before opening a Pull Request\n' +
+      'node tools/validate_submission.mjs --pr-base origin/main --pr-author ' + d.owner + '\n\n' +
+      '# 3. Maintainer signs & verifies after PR review/merge\n' +
+      'node tools/sign_registry.mjs --sign --verify\n' +
+      'node tools/validate_submission.mjs --strict-signed\n';
 
     var map = [
       ['outYpkgToml', 'packages/' + d.name + '/' + d.version + '/ypkg.toml', ypkgToml, 'toml'],
@@ -150,6 +154,8 @@
 
     if (d.installPath.charAt(0) !== '/' || d.installPath.indexOf('..') !== -1) {
       checks.push(['bad', 'Install path must be an absolute path without "..".']);
+    } else if (d.installPath.indexOf('/usr/local/bin/') !== 0 && d.installPath.indexOf('/opt/yamos/packages/') !== 0) {
+      checks.push(['bad', 'Install path must be under /usr/local/bin/ or /opt/yamos/packages/.']);
     } else {
       checks.push(['ok', 'Install path: ' + d.installPath]);
     }

@@ -271,11 +271,9 @@
   function detectLang(raw, hint) {
     var h = String(hint || '').trim().toLowerCase();
     if (h === 'toml' || h === 'ini' || h === 'ypkg') return 'toml';
-    if (h === 'matrix' || h === 'spid3r' || h === 'mt') return 'matrix';
     if (h === 'bash' || h === 'sh' || h === 'shell' || h === 'console' || h === 'cli') return 'bash';
     var s = String(raw || '').trim();
     if (/^\[[a-zA-Z0-9_.-]+\]/m.test(s) || /^[a-zA-Z0-9_-]+\s*=\s*["{\[]/m.test(s)) return 'toml';
-    if (/\b(fn|let|const|public|import|return|if|elif|else|while|for)\b/.test(s)) return 'matrix';
     return 'bash';
   }
 
@@ -283,7 +281,7 @@
     var cIdx = line.indexOf('#');
     var body = cIdx >= 0 ? line.slice(0, cIdx) : line;
     var comment = cIdx >= 0 ? line.slice(cIdx) : '';
-    var re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|[A-Z][A-Z0-9_]*=|--?[a-zA-Z0-9_-]+|\b(?:ypkg3?|yamtool|yamgit|yamssh|yamweb|yamctl|yamobsd|ysbase|git|curl|python3?|node|make|bash)\b|==|[<>|&;])/g;
+    var re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|[A-Z][A-Z0-9_]*=|--?[a-zA-Z0-9_-]+|\b(?:ypkg3?|yamtool|ypkghello|git|curl|python3?|node|make|bash)\b|==|[<>|&;])/g;
     var last = 0, m;
     while ((m = re.exec(body)) !== null) {
       if (m.index > last) addTok(el, body.slice(last, m.index), '');
@@ -326,23 +324,6 @@
     addTok(el, line, '');
   }
 
-  function highlightMatrix(el, line) {
-    var re = /(\/\/.*$|"(?:\\.|[^"])*"|'(?:\\.|[^'])*'|\b(?:public|private|fn|let|const|import|as|from|return|if|elif|else|while|for|in|try|catch|throw|class|new|true|false|null|and|or|not)\b|\b(?:string|int|float|bool|list|map|ok|err|some|none)\b|\b\d+(?:\.\d+)?\b|\b[a-zA-Z_][a-zA-Z0-9_]*(?=\s*\())/g;
-    var last = 0, m;
-    while ((m = re.exec(line)) !== null) {
-      if (m.index > last) addTok(el, line.slice(last, m.index), '');
-      var t = m[0];
-      if (t.indexOf('//') === 0) addTok(el, t, 'comment');
-      else if (t.charAt(0) === '"' || t.charAt(0) === "'") addTok(el, t, 'string');
-      else if (/^\d/.test(t)) addTok(el, t, 'num');
-      else if (/^(string|int|float|bool|list|map|ok|err|some|none)$/.test(t)) addTok(el, t, 'cmd');
-      else if (/^(public|private|fn|let|const|import|as|from|return|if|elif|else|while|for|in|try|catch|throw|class|new|true|false|null|and|or|not)$/.test(t)) addTok(el, t, 'kw');
-      else addTok(el, t, 'fn');
-      last = re.lastIndex;
-    }
-    if (last < line.length) addTok(el, line.slice(last), '');
-  }
-
   function highlightCode(codeEl, rawText, lang) {
     codeEl.textContent = '';
     var mode = detectLang(rawText, lang);
@@ -350,7 +331,6 @@
     for (var i = 0; i < lines.length; i++) {
       if (i > 0) codeEl.appendChild(document.createTextNode('\n'));
       if (mode === 'toml') highlightToml(codeEl, lines[i]);
-      else if (mode === 'matrix') highlightMatrix(codeEl, lines[i]);
       else highlightBash(codeEl, lines[i]);
     }
   }

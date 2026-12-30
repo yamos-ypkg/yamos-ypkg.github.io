@@ -1,0 +1,10 @@
+[package]
+name = "ypkghello"
+version = "1.0.0"
+install_path = "/usr/local/bin/ypkghello"
+description = "Minimal native YamOS Ring-3 ELF64 test package built and dual-signed with ECDSA P-256 + Ed25519 to verify ypkg and ypkg3 end to end."
+license = "MIT"
+yamos = ">=1.0.0"
+repository = "https://github.com/yamos-ypkg/yamos-ypkg.github.io"
+categories = ["cli", "testing", "diagnostics"]
+targets = ["x86_64"]
