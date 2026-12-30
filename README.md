@@ -61,3 +61,5 @@ packages/
 tools/
   sign_registry.mjs         # Node.js built-in crypto Ed25519 signer & verifier
 ```
+
+..
