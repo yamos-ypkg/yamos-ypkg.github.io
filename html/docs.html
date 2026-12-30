@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Developer Documentation — YamOS ypkg Registry</title>
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="icon" type="image/png" href="../assets/yamos.png" />
+  <link rel="stylesheet" href="../assets/css/registry.css" />
+</head>
+<body data-page="docs">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h2>Developer docs</h2>
+        <p>Install, package, sign, and verify YamOS binaries using <code>ypkg</code> and <code>ypkg3</code>.</p>
+      </div>
+      <div class="flex-row">
+        <a class="btn sm" href="./packages.html">Browse packages</a>
+        <a class="btn sm primary" href="./publish.html">Publish a package</a>
+      </div>
+    </section>
+
+    <div class="docs-layout">
+      <aside class="docs-toc" aria-label="Documentation sections">
+        <div class="toc-title">ypkg guide</div>
+        <a href="#quickstart"><span class="toc-num">1</span> Quick start</a>
+        <a href="#ypkg3"><span class="toc-num">2</span> ypkg3 SAT &amp; A/B boot</a>
+        <a href="#admin-ui"><span class="toc-num">3</span> Admin Dashboard</a>
+        <a href="#manifest"><span class="toc-num">4</span> YAMOSYPKG3 manifest</a>
+        <a href="#index-format"><span class="toc-num">5</span> Native index.txt</a>
+        <a href="#build-sign"><span class="toc-num">6</span> Build &amp; sign packages</a>
+        <a href="#protocol"><span class="toc-num">7</span> Thin-index protocol</a>
+      </aside>
+
+      <div>
+        <section class="doc-section" id="quickstart">
+          <h2><span class="doc-num">1</span> Quick start</h2>
+          <p><code>ypkg</code> fetches a signed index over HTTPS, downloads the binary payload, checks SHA-256 in constant time, verifies the detached signature against keys compiled into the kernel, and installs into persistent storage (<code>/usr/local/bin</code>).</p>
+          <pre data-lang="bash" data-title="ypkg CLI commands"># inspect active index URL and status
+ypkg
+
+# fetch signed index into /var/cache/yamos/ypkg/index
+ypkg update
+
+# list indexed packages and install state
+ypkg list
+
+# verify and install yamtool into /usr/local/bin/yamtool
+ypkg install yamtool
+
+# run the installed binary
+yamtool
+
+# remove an installed package
+ypkg remove yamtool</pre>
+        </section>
+
+        <section class="doc-section" id="ypkg3">
+          <h2><span class="doc-num">2</span> <code>ypkg3</code> SAT solver &amp; atomic A/B boot</h2>
+          <p><code>/bin/ypkg3</code> extends <code>ypkg</code> with dependency constraint resolution (<code>&gt;=</code>, <code>&lt;=</code>, <code>=</code>), Ed25519 manifest verification, and atomic YamFS A/B boot environment management.</p>
+          <pre data-lang="bash" data-title="ypkg3 usage"># install a package with version constraint resolution
+ypkg3 install yamgit
+ypkg3 install yamweb==1.1.0
+
+# inspect installed packages &amp; verify manifest anchor
+ypkg3 list
+ypkg3 verify
+
+# manage atomic YamFS A/B boot snapshots
+ypkg3 boot status</pre>
+        </section>
+
+        <section class="doc-section" id="admin-ui">
+          <h2><span class="doc-num">3</span> Admin Dashboard integration</h2>
+          <p>The YamOS Admin Dashboard exposes package status, catalog inspection, and update triggers at <code>/admin/packages</code>. It shares the same on-disk cache and keyring as the CLI tools — no separate database or unverified installer path exists.</p>
+          <ul>
+            <li>Sign in to <code>/admin/</code> and navigate to <strong>Packages</strong>.</li>
+            <li>Refresh the index to sync available versions from the configured HTTPS registry.</li>
+            <li>Trigger installs or removals while keeping audit logs of every signature check.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="manifest">
+          <h2><span class="doc-num">4</span> <code>YAMOSYPKG3</code> manifest format</h2>
+          <p><code>YAMOSYPKG3</code> extends <code>YAMOSYPKG2</code> (SHA-256 + ECDSA P-256) with Ed25519 verification via <code>payload_ed25519</code>. Legacy unsigned version-1 manifests are always rejected.</p>
+          <pre data-lang="ini" data-title="packages/yamtool.ypkg">YAMOSYPKG3
+name=yamtool
+version=1
+payload_url=https://yamos-ypkg.github.io/packages/payload/yamtool
+payload_sha256=ca195dba412f19c7afcfe51e5921981d10d3b8fa6c25203b55b63134d85a8b24
+payload_sig=3046022100eef9dfbe...
+payload_ed25519=5f0a...
+signer=yamos-dev</pre>
+          <table class="data-table mt-12">
+            <thead>
+              <tr><th>Field</th><th>Required</th><th>Rules</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>name</code></td><td>Yes</td><td>Package name; must match the corresponding entry in <code>index.txt</code>.</td></tr>
+              <tr><td><code>version</code></td><td>Yes</td><td>Integer or SemVer release identifier.</td></tr>
+              <tr><td><code>payload_url</code></td><td>Yes</td><td>Must start with <code>https://</code>; plaintext HTTP URLs are refused.</td></tr>
+              <tr><td><code>payload_sha256</code></td><td>Yes</td><td>Lowercase hex SHA-256 digest of the payload bytes (constant-time compare).</td></tr>
+              <tr><td><code>payload_sig</code></td><td>Yes</td><td>Detached ECDSA P-256 signature over <code>SHA-256(payload)</code>, hex DER.</td></tr>
+              <tr><td><code>payload_ed25519</code></td><td><code>YAMOSYPKG3</code></td><td>Detached 64-byte Ed25519 signature (128 lowercase hex characters).</td></tr>
+              <tr><td><code>signer</code></td><td>Recommended</td><td>Informational key identifier (e.g. <code>yamos-dev</code>).</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="index-format">
+          <h2><span class="doc-num">5</span> Native <code>packages/index.txt</code> format</h2>
+          <p>YamOS's built-in <code>ypkg</code> client reads a compact, pipe-separated index with one package per line:</p>
+          <pre data-lang="bash" data-title="packages/index.txt">name|version|manifest_url|install_path
+yamtool|1|https://yamos-ypkg.github.io/packages/yamtool.ypkg|/usr/local/bin/yamtool</pre>
+          <p>Installed binaries are written to <code>install_path</code> (for example <code>/usr/local/bin/yamtool</code>), which is persisted on FAT32 across reboots and resolved automatically by the ELF loader.</p>
+        </section>
+
+        <section class="doc-section" id="build-sign">
+          <h2><span class="doc-num">6</span> Building &amp; signing packages</h2>
+          <p>Never commit private signing keys. In YamOS, use <code>make ensure-keys</code> and <code>tools/ypkg/make-package.sh</code> to package binaries; inside this portal repository, use <code>tools/sign_registry.mjs</code> to sign the thin-index files with Node.js built-in Ed25519 crypto.</p>
+          <pre data-lang="bash" data-title="Package &amp; sign workflow"># Build a signed .ypkg manifest inside YamOS
+tools/ypkg/make-package.sh &lt;payload&gt; &lt;name&gt; &lt;version&gt; &lt;payload_url&gt; &lt;outdir&gt;
+
+# Sign and verify all thin-index artifacts in this portal
+node tools/sign_registry.mjs --sign --verify
+
+# Preview locally over HTTP (required for WebCrypto Ed25519)
+python -m http.server 8090</pre>
+        </section>
+
+        <section class="doc-section" id="protocol">
+          <h2><span class="doc-num">7</span> Thin-index wire protocol <span class="doc-tag">api_version = "1"</span></h2>
+          <p>This portal serves static, cryptographically signed endpoints rooted at <code>https://yamos-ypkg.github.io/packages</code>:</p>
+          <table class="data-table">
+            <thead>
+              <tr><th>Path</th><th>Format</th><th>Signed</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>packages/registry.toml</code></td><td>Registry descriptor (<code>name</code>, <code>api_version</code>, <code>public_key</code>, <code>mirrors</code>)</td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/catalog.txt</code></td><td>8-column TSV: <code>name latest versions desc categories targets license icon</code></td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/advisories.txt</code></td><td>5-column TSV: <code>pkg constraint severity id summary</code></td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/index.txt</code></td><td>Native YamOS pipe index: <code>name|version|manifest_url|install_path</code></td><td>HTTPS + manifest sig</td></tr>
+              <tr><td><code>packages/&lt;pkg&gt;/index.txt</code></td><td>Newline-separated semver-sorted versions</td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/&lt;pkg&gt;/&lt;ver&gt;/ypkg.toml</code></td><td>Package metadata (<code>install_path</code>, <code>targets</code>, <code>categories</code>, <code>yamos</code>)</td><td>Bound by <code>manifest.sha256</code></td></tr>
+              <tr><td><code>packages/&lt;pkg&gt;/&lt;ver&gt;/release.toml</code></td><td><code>payload_url</code>, <code>payload_sha256</code>, <code>source_repo</code>, <code>published_by</code></td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/&lt;pkg&gt;/&lt;ver&gt;/sha256.txt</code></td><td>Lowercase hex SHA-256 digest of the payload or manifest</td><td><code>.sig</code> (Ed25519)</td></tr>
+              <tr><td><code>packages/&lt;pkg&gt;/&lt;ver&gt;/manifest.sha256</code></td><td>SHA-256 digest of <code>ypkg.toml</code></td><td><code>.sig</code> (Ed25519)</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="page-strip">
+          <span class="page-strip-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7Z" /></svg>
+          </span>
+          <span>Ready to ship a signed package?</span>
+          <a class="btn sm primary" href="./publish.html">Open Publish Studio →</a>
+          <a class="btn sm" href="./security.html">Trust model →</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/registry-core.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>Security &amp; Trust Center — YamOS ypkg Registry</title>
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="icon" type="image/png" href="../assets/yamos.png" />
+  <link rel="stylesheet" href="../assets/css/registry.css" />
+</head>
+<body data-page="security">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div>
+        <h2>Security &amp; trust</h2>
+        <p>Live WebCrypto Ed25519 verification, kernel-compiled trust anchors, and TLS 1.3 transport guarantees.</p>
+      </div>
+      <span class="tag" id="secLiveBadge">Verifying registry…</span>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="pub-card-head">
+          <span class="eco-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+          </span>
+          <h3>Registry Ed25519 public key</h3>
+        </div>
+        <p class="pkg-desc">The 32-byte raw Ed25519 public key used to verify <code>registry.toml.sig</code>, <code>catalog.txt.sig</code>, <code>advisories.txt.sig</code>, and every package release chain.</p>
+        <div id="pubKeyBox" class="mt-12"></div>
+      </div>
+
+      <div class="card">
+        <div class="pub-card-head">
+          <span class="eco-ico blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          </span>
+          <h3>Key pinning configuration</h3>
+        </div>
+        <p class="pkg-desc">Pin the registry public key in your verification tooling or CI environment so unsigned or modified bytes fail closed.</p>
+        <div id="pinIniBox" class="mt-12"></div>
+      </div>
+    </section>
+
+    <section class="grid-2 mt-20">
+      <div class="card">
+        <h3 class="h3-tight">Signature chain</h3>
+        <p class="pkg-desc">Each index file is verified independently via WebCrypto Ed25519 — a single tampered byte invalidates the chain.</p>
+        <div class="verify-chain" id="rootVerifyChain"></div>
+      </div>
+      <div class="card">
+        <h3 class="h3-tight">Active advisories</h3>
+        <div id="advisoriesWrap" class="mt-12">Loading advisories…</div>
+      </div>
+    </section>
+
+    <section class="card mt-20">
+      <h3 class="h3-tight">YamOS verification guarantees</h3>
+      <div class="hard-grid">
+        <div class="hard-card">
+          <span class="hard-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+          </span>
+          <span><b>Kernel-compiled keyring</b><small>ECDSA P-256 and Ed25519 public keys live in the kernel image, not on writable disk.</small></span>
+        </div>
+        <div class="hard-card">
+          <span class="hard-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+          </span>
+          <span><b>TLS 1.3 + HTTPS only</b><small>Peer verification against ISRG Root X1; plaintext <code>http://</code> payload URLs are refused.</small></span>
+        </div>
+        <div class="hard-card">
+          <span class="hard-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m6 6 12 12" /></svg>
+          </span>
+          <span><b>No fake installer path</b><small>Constant-time SHA-256 compare and signature check must pass before writing to disk.</small></span>
+        </div>
+        <div class="hard-card">
+          <span class="hard-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1" /><circle cx="9" cy="7" r="3" /><path d="M22 20v-1a4 4 0 0 0-3-3.9" /></svg>
+          </span>
+          <span><b>Ownership metadata</b><small>Each package declares authorized maintainers inside <code>owners.toml</code>.</small></span>
+        </div>
+        <div class="hard-card">
+          <span class="hard-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4" /><path d="m16 8 4 4-4 4" /><path d="m13 5-2 14" /></svg>
+          </span>
+          <span><b>Strict browser CSP</b><small>Every portal page enforces <code>script-src 'self'</code> with zero inline scripts or CDNs.</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-strip">
+      <span class="page-strip-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z" /><path d="M12 8v4M12 16h.01" /></svg>
+      </span>
+      <span>Found a packaging or verification issue? Report it privately via GitHub Security Advisories.</span>
+      <a class="btn sm primary" href="https://github.com/needyamin/YamOS/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub advisories ↗</a>
+      <a class="btn sm" href="https://github.com/needyamin/YamOS" target="_blank" rel="noopener noreferrer">YamOS repository ↗</a>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/registry-core.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-security.js"></script>
+</body>
+</html>

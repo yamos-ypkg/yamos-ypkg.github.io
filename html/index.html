@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>YamOS ypkg Registry — Signed Packages for YamOS</title>
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="icon" type="image/png" href="../assets/yamos.png" />
+  <link rel="stylesheet" href="../assets/css/registry.css" />
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag ok" id="heroSigTag"><span class="dot"></span>Ed25519 Verified Live</span>
+        <h1>Signed packages for <em>YamOS</em></h1>
+        <p class="lead">
+          The official registry. Install and publish from <code>ypkg</code>, <code>ypkg3</code>, or the
+          YamOS Admin Dashboard (<code>/admin/packages</code>) — every release is immutable and cryptographically signed.
+        </p>
+        <form class="hero-search" id="heroSearchForm">
+          <input id="heroSearchInput" type="search" placeholder="Search packages" aria-label="Search packages" />
+          <button type="submit" class="btn primary">Search</button>
+          <a href="./publish.html" class="btn">Publish</a>
+        </form>
+        <div class="hero-clients">
+          <a class="client-chip" href="./docs.html#quickstart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>
+            ypkg CLI
+          </a>
+          <a class="client-chip" href="./docs.html#ypkg3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5v7L12 21l-9-5.5v-7L12 3l9 5.5Z" /><path d="M3 8.5 12 14l9-5.5M12 14v7" /></svg>
+            ypkg3 SAT + A/B
+          </a>
+          <a class="client-chip" href="./docs.html#admin-ui">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+            Admin UI
+          </a>
+          <a class="client-chip" href="./security.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+            Ed25519 + ECDSA Trust
+          </a>
+        </div>
+      </div>
+      <div>
+        <pre data-lang="bash" data-title="Quick start"># refresh index and install with ypkg
+ypkg update
+ypkg install yamtool
+ypkg list
+
+# or resolve dependencies &amp; verify with ypkg3
+ypkg3 install yamgit</pre>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div>
+          <div class="kpi-l">Packages</div>
+          <div class="kpi-v" id="kpiPkgs">…</div>
+          <div class="kpi-s">Verified in catalog</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div>
+          <div class="kpi-l">Releases</div>
+          <div class="kpi-v" id="kpiVers">…</div>
+          <div class="kpi-s">Immutable versions</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <div class="kpi-l">Signature</div>
+          <div class="kpi-v" id="kpiTrust">Checking…</div>
+          <div class="kpi-s">WebCrypto Ed25519</div>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-ico warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div>
+          <div class="kpi-l">Advisories</div>
+          <div class="kpi-v" id="kpiAdv">0</div>
+          <div class="kpi-s"><a href="./security.html">Security Center →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Featured packages</h2>
+        <p>Live from <code>packages/catalog.txt</code></p>
+      </div>
+      <a class="btn soft" href="./packages.html">View all →</a>
+    </div>
+    <section class="pkg-grid" id="featuredGrid">
+      <div class="empty">Loading package catalog…</div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Browse by category</h2>
+        <p>Jump straight into filtered catalog views.</p>
+      </div>
+    </div>
+    <section class="card">
+      <div class="pills" id="homeCategories"></div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>One signed index, every workflow</h2>
+        <p>The same verifiable catalog serves native CLI tools, the Admin Dashboard, and the browser.</p>
+      </div>
+    </div>
+    <section class="grid-3">
+      <div class="card eco-card">
+        <span class="eco-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+        </span>
+        <h3>Admin Dashboard</h3>
+        <p>Inspect installed packages, trigger updates, and verify signatures from <code>/admin/packages</code>.</p>
+        <p class="eco-link"><a class="btn sm" href="./docs.html#admin-ui">Admin guide →</a></p>
+      </div>
+      <div class="card eco-card">
+        <span class="eco-ico blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+        </span>
+        <h3>Package &amp; sign</h3>
+        <p>Generate <code>ypkg.toml</code>, <code>YAMOSYPKG3</code> manifests, and Ed25519 signatures locally.</p>
+        <p class="eco-link"><a class="btn sm primary" href="./publish.html">Publish a package →</a></p>
+      </div>
+      <div class="card eco-card">
+        <span class="eco-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>
+        </span>
+        <h3>Kernel-pinned trust</h3>
+        <p>Dual ECDSA P-256 + Ed25519 verification against keys compiled into YamOS refuses tampered bytes.</p>
+        <p class="eco-link"><a class="btn sm" href="./security.html">Security &amp; pinning →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../assets/js/registry-core.js"></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/page-home.js"></script>
+</body>
+</html>

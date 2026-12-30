@@ -1,0 +1,10 @@
+[package]
+name = "yamgit"
+version = "1.0.0"
+install_path = "/bin/yamgit"
+description = "Native YamOS Git client over TLS 1.3 and YamSSH supporting shallow --depth clone, fetch, commit, pull, and push."
+license = "MIT"
+yamos = ">=1.0.0"
+repository = "https://github.com/needyamin/YamOS"
+categories = ["devtools", "vcs", "networking"]
+targets = ["x86_64", "aarch64", "riscv64"]

@@ -1,0 +1,7 @@
+# Host-portable YamOS ypkg Package Registry descriptor
+name = "YamOS Official ypkg Registry"
+api_version = "1"
+url = "https://yamos-ypkg.github.io/packages"
+public_key = "8cff239938e2a709e83a1d09386216d042e546af0973c99f3b3b14a7ce96ec16"
+moved_to = ""
+mirrors = []

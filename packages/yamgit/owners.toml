@@ -1,0 +1,3 @@
+# Authorized publishers for yamgit
+github_users = ["needyamin"]
+repository = "https://github.com/needyamin/YamOS"

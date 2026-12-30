@@ -1,0 +1,10 @@
+# YamOS ypkg Package Registry Catalog
+# name	latest	versions	description	categories	targets	license	icon
+yamtool	1.0.0	1.0.0	Reference YamOS diagnostic utility verifying the signed ypkg HTTPS install pipeline and persistent FAT32 execution.	cli,system,diagnostics	x86_64,aarch64,riscv64	MIT	
+yamgit	1.1.0	1.1.0,1.0.0	Native YamOS Git client over TLS 1.3 and YamSSH supporting shallow --depth clone, fetch, commit, pull, and push.	devtools,vcs,networking	x86_64,aarch64,riscv64	MIT	
+yamssh	1.1.0	1.1.0,1.0.0	Native SSH-2 client and SFTP utility built on YamCrypto with Curve25519, Ed25519, and ML-KEM-768 hybrid key exchange.	networking,security,cli	x86_64,aarch64,riscv64	MIT	
+ysbase	1.0.0	1.0.0	Native YamOS ACID database engine and CLI studio with WAL durability, MVCC transactions, and Admin Dashboard integration.	database,storage,server	x86_64,aarch64	MIT	
+yamweb	1.1.0	1.1.0,1.0.0	Native HTTP/TLS reverse proxy, local WAF, virtual host router, and Spid3rWeb application host.	web,networking,server	x86_64,aarch64,riscv64	MIT	
+yamctl	1.1.0	1.1.0	Service supervisor CLI, YamPods runtime control, and live system telemetry inspection tool.	system,admin,cli	x86_64,aarch64,riscv64	MIT	
+yamobsd	1.0.0	1.0.0	Metrics collector, structured log aggregator, and service health probe daemon backing /admin/logs.	observability,monitoring,server	x86_64,aarch64	MIT	
+ypkg3	1.1.0	1.1.0,1.0.0	SAT-solving package manager with Ed25519 manifest verification and atomic YamFS A/B boot environment management.	system,packaging,security	x86_64,aarch64,riscv64	MIT	

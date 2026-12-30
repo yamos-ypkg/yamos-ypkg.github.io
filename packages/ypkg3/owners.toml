@@ -1,0 +1,3 @@
+# Authorized publishers for ypkg3
+github_users = ["needyamin"]
+repository = "https://github.com/needyamin/YamOS"

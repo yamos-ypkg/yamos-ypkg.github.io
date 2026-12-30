@@ -1,0 +1,3 @@
+# Authorized publishers for yamobsd
+github_users = ["needyamin"]
+repository = "https://github.com/needyamin/YamOS"

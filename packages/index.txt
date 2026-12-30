@@ -1,0 +1,1 @@
+yamtool|1|https://yamos-ypkg.github.io/packages/yamtool.ypkg|/usr/local/bin/yamtool

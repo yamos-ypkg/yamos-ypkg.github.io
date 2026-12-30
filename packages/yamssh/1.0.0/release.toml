@@ -1,0 +1,9 @@
+# Release metadata for yamssh v1.0.0
+name = "yamssh"
+version = "1.0.0"
+payload_url = "https://raw.githubusercontent.com/needyamin/YamOS/main/packages/yamssh.ypkg"
+payload_sha256 = "01d5ba0a0a9602eecb6250cb13c495b9fe6c9b371f9b4a7fb3049b83e5e04d91"
+source_repo = "https://github.com/needyamin/YamOS"
+source_tag = "v1.0.0"
+published_by = "yamos-dev"
+published_at = "2026-12-01"

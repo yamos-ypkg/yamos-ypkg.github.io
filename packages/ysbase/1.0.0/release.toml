@@ -1,0 +1,9 @@
+# Release metadata for ysbase v1.0.0
+name = "ysbase"
+version = "1.0.0"
+payload_url = "https://raw.githubusercontent.com/needyamin/ysbase/main/releases/ysbase.ypkg"
+payload_sha256 = "c962cb4c5d24e7f6008f7bbfcb91159e527068e3efeef247fb9744aa16899b2f"
+source_repo = "https://github.com/needyamin/ysbase"
+source_tag = "v1.0.0"
+published_by = "yamos-dev"
+published_at = "2026-12-15"

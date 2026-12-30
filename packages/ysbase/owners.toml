@@ -1,0 +1,3 @@
+# Authorized publishers for ysbase
+github_users = ["needyamin"]
+repository = "https://github.com/needyamin/ysbase"

@@ -1,0 +1,2 @@
+# YamOS ypkg Security Advisories
+# pkg	constraint	severity	id	summary

@@ -1,0 +1,10 @@
+[package]
+name = "ysbase"
+version = "1.0.0"
+install_path = "/bin/ysbase"
+description = "Native YamOS ACID database engine and CLI studio with WAL durability, MVCC transactions, and Admin Dashboard integration."
+license = "MIT"
+yamos = ">=1.0.0"
+repository = "https://github.com/needyamin/ysbase"
+categories = ["database", "storage", "server"]
+targets = ["x86_64", "aarch64"]

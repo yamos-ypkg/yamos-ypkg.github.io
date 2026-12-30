@@ -1,0 +1,9 @@
+# Release metadata for yamobsd v1.0.0
+name = "yamobsd"
+version = "1.0.0"
+payload_url = "https://raw.githubusercontent.com/needyamin/YamOS/main/packages/yamobsd.ypkg"
+payload_sha256 = "97fe3f3c5f97f2d3d1d8b4de628ccdee4a129b1dbd36422b9cfba46b045dfb9f"
+source_repo = "https://github.com/needyamin/YamOS"
+source_tag = "v1.0.0"
+published_by = "yamos-dev"
+published_at = "2026-12-14"

@@ -1,0 +1,10 @@
+[package]
+name = "yamtool"
+version = "1.0.0"
+install_path = "/usr/local/bin/yamtool"
+description = "Reference YamOS diagnostic utility verifying the signed ypkg HTTPS install pipeline and persistent FAT32 execution."
+license = "MIT"
+yamos = ">=1.0.0"
+repository = "https://github.com/needyamin/YamOS"
+categories = ["cli", "system", "diagnostics"]
+targets = ["x86_64", "aarch64", "riscv64"]

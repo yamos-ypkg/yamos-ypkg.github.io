@@ -1,0 +1,9 @@
+# Release metadata for yamtool v1.0.0
+name = "yamtool"
+version = "1.0.0"
+payload_url = "https://yamos-ypkg.github.io/packages/payload/yamtool"
+payload_sha256 = "ca195dba412f19c7afcfe51e5921981d10d3b8fa6c25203b55b63134d85a8b24"
+source_repo = "https://github.com/needyamin/YamOS"
+source_tag = "v1.0.0"
+published_by = "yamos-dev"
+published_at = "2026-12-01"
